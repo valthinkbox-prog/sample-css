@@ -1,13 +1,15 @@
 /* ==========================================================================
-   Web Messenger custom CSS: show the full disclaimer (Info Bar) in the widget.
+   SAMPLE ONLY - Web Messenger custom CSS example: show the full disclaimer
+   (Info Bar) in the widget.
 
-   Host this file at a public HTTPS URL and add the URL to the widget's
-   Custom CSS URL setting. The Info Bar message must be set in the widget settings.
-
-   Notes
-   - These rules were tested live in Chrome DevTools, inside the chat iframe.
-   - Selectors use the widget's own class names (some are utility classes such as
-     h-[60px]), so re-test after Five9 updates.
+   - Provided as a guide, as-is. Custom CSS is not part of the standard Five9
+     widget configuration and is not supported by Five9. The customer's web
+     developer owns, hosts, tests, and maintains their own version.
+   - To use: host your CSS file at a public HTTPS URL and add that URL to the
+     widget's Custom CSS URL setting. The Info Bar message must be set in the
+     widget settings.
+   - Selectors use the widget's internal class names (some are utility classes
+     such as h-[60px]).
    ========================================================================== */
 
 /* 1. Remove the 60px clip so the whole disclaimer shows */
