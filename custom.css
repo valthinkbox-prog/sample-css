@@ -1,43 +1,40 @@
 /* ==========================================================================
-   UPDATED - SAMPLE ONLY - Web Messenger custom CSS example: show the full disclaimer
+   Web Messenger custom CSS (no !important): show the full disclaimer
    (Info Bar) in the widget.
 
-   - Provided as a guide, as-is. Custom CSS is not part of the standard Five9
-     widget configuration and is not supported by Five9. The customer's web
-     developer owns, hosts, tests, and maintains their own version.
-   - To use: host your CSS file at a public HTTPS URL and add that URL to the
-     widget's Custom CSS URL setting. The Info Bar message must be set in the
-     widget settings.
-   - Selectors use the widget's internal class names (some are utility classes
-     such as h-[60px]).
+   Host this file at a public HTTPS URL and add the URL to the widget's
+   Custom CSS URL setting. The Info Bar message must be set in the widget settings.
+
+   Selectors are prefixed with .root (and repeat a class where needed) so their
+   specificity is higher than the widget's own styles, instead of using !important.
    ========================================================================== */
 
 /* 1. Remove the 60px clip so the whole disclaimer shows */
-.f9-infobar [class~="h-[60px]"],
-.f9-infobar [class~="max-h-[60px]"] {
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+.root .f9-infobar [class~="h-[60px]"][class~="h-[60px]"],
+.root .f9-infobar [class~="max-h-[60px]"][class~="max-h-[60px]"] {
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 /* 2. Put the text back in the normal flow so the area grows with it */
-.f9-infobar [class~="absolute"][class~="leading-4"] {
-  position: static !important;
+.root .f9-infobar [class~="absolute"][class~="leading-4"][class~="leading-4"] {
+  position: static;
 }
 
 /* 3. Hide the fade and "Read More" overlay */
-.f9-infobar [class~="absolute"][class~="justify-center"] {
-  display: none !important;
+.root .f9-infobar [class~="absolute"][class~="justify-center"][class~="justify-center"] {
+  display: none;
 }
 
 /* 4. Let the Info Bar containers grow with the text */
-.pt-6:has(> .f9-infobar),
-.f9-infobar,
-.information-wrapper,
-.information-children {
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-  flex-shrink: 0 !important;
+.root .pt-6:has(> .f9-infobar),
+.root .f9-infobar.f9-infobar,
+.root .information-wrapper.information-wrapper,
+.root .information-children.information-children {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  flex-shrink: 0;
 }
